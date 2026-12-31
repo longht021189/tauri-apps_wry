@@ -60,6 +60,7 @@ pub enum Error {
   CrossBeamRecvError(#[from] crossbeam_channel::RecvError),
   #[error("not on the main thread")]
   NotMainThread,
+  #[deprecated = "wry no longer returns this error"]
   #[error("Custom protocol task is invalid.")]
   CustomProtocolTaskInvalid,
   #[error(
@@ -85,4 +86,7 @@ pub enum Error {
   #[cfg(target_os = "android")]
   #[error("Activity not found")]
   ActivityNotFound,
+  #[cfg(target_os = "android")]
+  #[error("Invalid custom protocol host: {0}")]
+  InvalidCustomProtocolHost(String),
 }
